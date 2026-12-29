@@ -1,0 +1,47 @@
+.ta-boton {
+  box-sizing: border-box;
+  min-width: var(--pendiente-boton-ancho);
+  min-height: var(--pendiente-boton-alto);
+  padding: var(--space-3) var(--space-4);
+  border: var(--pendiente-borde) solid transparent;
+  border-radius: var(--radius-control);
+  font: var(--trenesarg-boton);
+  cursor: pointer;
+}
+
+.ta-boton--primary {
+  background: var(--color-action);
+  color: var(--color-on-action);
+}
+.ta-boton--primary[data-hovered] { background: var(--color-action-hover); }
+.ta-boton--primary[data-pressed] { background: var(--color-action-pressed); }
+
+.ta-boton--secondary {
+  background: var(--color-background-surface);
+  border-color: var(--color-action);
+  color: var(--color-action);
+}
+.ta-boton--secondary[data-hovered] { background: var(--color-background-info); }
+.ta-boton--secondary[data-pressed] { background: var(--color-background-action-pressed); }
+
+.ta-boton--danger {
+  background: var(--color-background-surface);
+  border-color: var(--color-error);
+  color: var(--color-error);
+}
+.ta-boton--danger[data-hovered] { background: var(--color-background-error); }
+.ta-boton--danger[data-pressed] { background: var(--color-background-danger-pressed); }
+
+/* Como en Figma, el anillo de foco reemplaza al borde de la variante. */
+.ta-boton[data-focus-visible] {
+  border-color: transparent;
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--pendiente-foco-separacion);
+}
+
+.ta-boton[data-disabled] {
+  background: var(--color-background-disabled);
+  border-color: transparent;
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}

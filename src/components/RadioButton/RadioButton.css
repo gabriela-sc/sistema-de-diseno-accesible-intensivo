@@ -1,0 +1,13 @@
+.ta-grupo { display: flex; flex-direction: column; gap: var(--space-2); }
+.ta-grupo__etiqueta { font: var(--trenesarg-etiqueta); color: var(--color-text-primary); }
+.ta-opcion__control--radio { border-radius: 50%; }
+.ta-opcion__boton[data-selected] .ta-opcion__control--radio::after {
+  content: '';
+  width: var(--pendiente-radio-punto);
+  height: var(--pendiente-radio-punto);
+  border-radius: 50%;
+  background: var(--color-on-action);
+}
+.ta-opcion__boton[data-selected][data-disabled] .ta-opcion__control--radio::after {
+  background: var(--color-text-disabled);
+}

@@ -1,0 +1,44 @@
+.ta-dialogo__fondo {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+  background: var(--pendiente-fondo-modal);
+}
+.ta-dialogo__modal {
+  width: 100%;
+  max-width: var(--pendiente-dialogo-ancho);
+  border-radius: var(--radius-medium);
+  background: var(--color-background-surface);
+}
+.ta-dialogo { position: relative; padding: var(--space-8); outline: 0; }
+.ta-dialogo__titulo {
+  margin: 0;
+  padding-right: var(--size-target-min);
+  font: var(--trenesarg-subtitulo);
+  color: var(--color-text-primary);
+}
+.ta-dialogo__texto {
+  margin: var(--space-8) 0;
+  font: var(--trenesarg-cuerpo);
+  color: var(--color-text-secondary);
+}
+.ta-dialogo__acciones { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-4); }
+.ta-dialogo__cierre {
+  position: absolute;
+  top: var(--space-6);
+  right: var(--space-6);
+  display: grid;
+  place-items: center;
+  width: var(--size-target-min);
+  height: var(--size-target-min);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+.ta-dialogo__cierre[data-hovered] { background: var(--color-background-info); }
+.ta-dialogo__cierre[data-focus-visible] { outline: var(--focus-width) solid var(--color-focus); }

@@ -1,0 +1,64 @@
+/* Estilos compartidos por Checkbox y Radio button */
+.ta-opcion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  color: var(--color-text-primary);
+}
+.ta-opcion__boton {
+  display: flex;
+  align-items: flex-start;
+  min-height: var(--size-target-min);
+  cursor: pointer;
+}
+.ta-opcion__area {
+  display: grid;
+  place-items: center;
+  width: var(--size-target-min);
+  height: var(--size-target-min);
+}
+.ta-opcion__control {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: calc(var(--size-target-min) / 2);
+  height: calc(var(--size-target-min) / 2);
+  border: var(--pendiente-borde-marca) solid var(--color-border-control);
+  background: var(--color-background-surface);
+  font: var(--trenesarg-boton);
+  color: var(--color-on-action);
+}
+.ta-opcion__control--casilla { border-radius: var(--radius-small); }
+.ta-opcion__etiqueta { padding-top: var(--space-3); font: var(--trenesarg-etiqueta); }
+/* La descripción y el error se alinean con la etiqueta */
+.ta-opcion__descripcion,
+.ta-opcion__error { margin-left: var(--size-target-min); font: var(--trenesarg-ayuda); }
+.ta-opcion__descripcion { color: var(--color-text-secondary); }
+.ta-opcion__error { color: var(--color-error); }
+
+.ta-opcion__boton[data-hovered] .ta-opcion__control {
+  border-color: var(--color-action);
+  background: var(--color-background-info);
+}
+.ta-opcion__boton[data-pressed] .ta-opcion__control {
+  border-color: var(--color-action);
+  background: var(--color-background-action-pressed);
+}
+.ta-opcion__boton[data-selected] .ta-opcion__control {
+  border-color: var(--color-action);
+  background: var(--color-action);
+}
+.ta-opcion__boton[data-selected][data-hovered] .ta-opcion__control { background: var(--color-action-hover); }
+.ta-opcion__boton[data-selected][data-pressed] .ta-opcion__control { background: var(--color-action-pressed); }
+.ta-opcion__boton[data-invalid] .ta-opcion__control { border-color: var(--color-error); }
+.ta-opcion__boton[data-focus-visible] .ta-opcion__control {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--pendiente-foco-separacion);
+}
+.ta-opcion__boton[data-disabled] { cursor: not-allowed; color: var(--color-text-disabled); }
+.ta-opcion__boton[data-disabled] .ta-opcion__control {
+  border-color: var(--color-border-control);
+  background: var(--color-background-disabled);
+  color: var(--color-text-disabled);
+}
+.ta-opcion[data-disabled] .ta-opcion__descripcion { color: var(--color-text-disabled); }

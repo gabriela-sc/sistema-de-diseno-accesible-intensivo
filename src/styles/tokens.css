@@ -1,0 +1,90 @@
+/*
+ * Tokens de TrenesArg, copiados de Figma. Es el único archivo con valores en crudo.
+ * El nombre sale del de Figma: la barra pasa a guion.
+ */
+:root {
+  /* TrenesArg · Color (paleta). Los componentes no la usan: usan los roles. */
+  --azul-900: #17365d;
+  --azul-600: #1769aa;
+  --azul-50: #eaf3fa;
+  --blanco: #ffffff;
+  --gris-50: #f5f7fa;
+  --gris-900: #1b2633;
+  --gris-600: #5f6b78;
+  --gris-200: #d4dce5;
+  --verde-700: #247a47;
+  --rojo-700: #b42318;
+  --ambar-800: #755000;
+  --gris-100: #e5e9ef;
+  --gris-700: #59636f;
+  --verde-50: #eaf5ee;
+  --rojo-50: #fdedec;
+  --ambar-50: #fff6e5;
+  --azul-700: #12558a;
+  --azul-800: #0e456e;
+  --azul-100: #d3e7f6;
+  --rojo-100: #f8dad8;
+  --azul-950-60: #0b1f3399;
+
+  /* TrenesArg · Color semántico (roles) */
+  --color-background-page: var(--gris-50);
+  --color-background-surface: var(--blanco);
+  --color-background-info: var(--azul-50);
+  --color-background-success: var(--verde-50);
+  --color-background-error: var(--rojo-50);
+  --color-background-warning: var(--ambar-50);
+  --color-background-disabled: var(--gris-100);
+  --color-text-primary: var(--gris-900);
+  --color-text-secondary: var(--gris-600);
+  --color-text-disabled: var(--gris-700);
+  --color-action: var(--azul-600);
+  --color-on-action: var(--blanco);
+  --color-brand: var(--azul-900);
+  --color-focus: var(--azul-600);
+  --color-border-subtle: var(--gris-200);
+  --color-border-control: var(--gris-600);
+  --color-success: var(--verde-700);
+  --color-error: var(--rojo-700);
+  --color-warning: var(--ambar-800);
+  --color-action-hover: var(--azul-700);
+  --color-action-pressed: var(--azul-800);
+  --color-background-action-pressed: var(--azul-100);
+  --color-background-danger-pressed: var(--rojo-100);
+  --color-overlay: var(--azul-950-60);
+
+  /* TrenesArg · Medidas */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --radius-small: 4px;
+  --radius-control: 6px;
+  --radius-medium: 8px;
+  --radius-surface: 10px;
+  --size-target-min: 44px;
+  --focus-width: 2px;
+
+  /* PENDIENTE: medidas de Figma que todavía no son variables. */
+  --pendiente-boton-ancho: 190px;
+  --pendiente-boton-alto: 48px;
+  --pendiente-borde: 1px;
+  --pendiente-borde-marca: 1.5px;
+  --pendiente-foco-separacion: 2px;
+  --pendiente-radio-punto: 10px;
+  --pendiente-toast-alto: 48px;
+  --pendiente-dialogo-ancho: 480px;
+
+  /* Estilos de texto «TrenesArg / …»: peso, tamaño/interlínea y familia */
+  --font-family: Inter, system-ui, "Segoe UI", sans-serif;
+  --trenesarg-titulo-de-pagina: 700 2.25rem/1.2 var(--font-family);
+  --trenesarg-titulo-de-seccion: 700 1.5rem/1.25 var(--font-family);
+  --trenesarg-subtitulo: 700 1.0625rem/1.4 var(--font-family);
+  --trenesarg-cuerpo: 400 1rem/1.5 var(--font-family);
+  --trenesarg-campo: 400 0.875rem/1.5 var(--font-family);
+  --trenesarg-etiqueta: 500 0.875rem/1.4 var(--font-family);
+  --trenesarg-boton: 700 0.875rem/1.4 var(--font-family);
+  --trenesarg-ayuda: 400 0.875rem/1.4 var(--font-family);
+  --trenesarg-valor: 500 1rem/1.4 var(--font-family);
+}

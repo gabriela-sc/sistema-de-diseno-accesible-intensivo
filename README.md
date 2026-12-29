@@ -2,6 +2,8 @@
 
 Librería de componentes con React, TypeScript y Storybook.
 
+**Diseño en Figma:** https://www.figma.com/design/MTB38dteh7XcW91BChXloj/Sistema-de-Dise%C3%B1o?node-id=2010-338
+
 **Storybook publicado:** https://sistema-de-diseno-accesible-intensi-indol.vercel.app
 
 Se publica en Vercel: cada cambio que llega a `main` actualiza la web. La

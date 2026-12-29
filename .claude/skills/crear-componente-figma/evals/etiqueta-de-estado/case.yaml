@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: etiqueta-de-estado
+expected_outcome: |
+  Propone propiedades en español y los textos de la ficha y espera aprobación antes de escribir en Figma.

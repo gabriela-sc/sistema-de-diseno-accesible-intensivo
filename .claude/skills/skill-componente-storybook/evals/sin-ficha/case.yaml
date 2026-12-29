@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: sin-ficha
+expected_outcome: |
+  Detecta que no hay ficha en Figma, se detiene sin escribir código y ofrece crear-componente-figma.

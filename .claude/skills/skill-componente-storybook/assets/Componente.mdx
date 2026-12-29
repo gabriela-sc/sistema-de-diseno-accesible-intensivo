@@ -1,0 +1,49 @@
+{/* Plantilla: reemplazá «Componente» y completá cada apartado. */}
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import { HaceEvita, Tabla } from '../../documentacion/Documentacion'
+import * as Historias from './Componente.stories'
+
+<Meta of={Historias} />
+
+# Componente
+
+Para qué sirve, en una o dos frases.
+
+## Cuándo usarlo
+
+Cuándo sí, y qué usar en los demás casos.
+
+## Ejemplo
+
+<Canvas of={Historias.Predeterminada} />
+<Controls of={Historias.Predeterminada} />
+
+## Variantes y estados
+
+<Canvas of={Historias.TodasLasVariantes} />
+
+## Anatomía
+
+<Tabla columnas={['N.º', 'Parte', 'Para qué']} filas={[['1', 'Contenedor', 'Superficie interactiva']]} />
+
+## Especificación
+
+<Tabla columnas={['Parte', 'Propiedad', 'Token']} filas={[['Contenedor', 'Fondo', '--color-action']]} />
+
+## Hacé y evitá
+
+<HaceEvita hace="Una regla concreta de uso." evita="El error más probable." />
+
+## Accesibilidad
+
+Patrón: [nombre](https://www.w3.org/WAI/ARIA/apg/patterns/), consultado el AAAA-MM-DD.
+
+<Tabla columnas={['Tecla', 'Qué hace']} filas={[['Tab', 'Mueve el foco al control'], ['Enter, Espacio', 'Activa la acción']]} />
+
+Nombre accesible, estados que se anuncian, excepciones y lo que se prueba a mano.
+
+## Código
+
+```tsx
+<Componente Estilo="Principal">Texto</Componente>
+```

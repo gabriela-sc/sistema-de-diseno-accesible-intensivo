@@ -37,6 +37,18 @@ TrenesArg, construida con React, TypeScript y Storybook.
 - `tokens.css` es el único archivo con valores en crudo.
 - La documentación visual está en `src/fundamentos/` (página «Fundamentos»).
 
+## regla-tokens
+
+`scripts/regla-tokens.mjs` impide escribir colores, medidas y tipografías a
+mano. Se ejecuta antes de cada edición y al terminar (hooks de Claude Code), en
+cada commit (`.githooks/`, se activa con `npm install`) y en GitHub.
+
+- Si rechaza un cambio, usá el token que corresponde. Si no existe, preguntá:
+  no lo inventes en `tokens.css`.
+- No la esquives escribiendo archivos desde la terminal, con `--no-verify` ni
+  cambiando la regla o sus excepciones sin que te lo pidan.
+- Revisar a mano: `npm run tokens`. Sus pruebas: `npm run test:reglas`.
+
 ## Componentes
 
 Para los componentes publicados valen los nombres de «Qué se publica»; esta
@@ -62,8 +74,8 @@ biblioteca React Aria (`react-aria-components`).
 
 ## Qué se publica en Storybook
 
-Además de «Fundamentos», solo estos componentes. El resto de la tabla no se
-publica.
+Además de «Fundamentos», estos componentes. Uno nuevo se publica solo si lo
+piden, y se suma a esta tabla.
 
 | Componente | En Figma | Estado |
 | --- | --- | --- |
@@ -109,6 +121,16 @@ publica.
 - Lo que no se pueda probar de forma automática, dilo y déjalo en una lista de
   comprobaciones con teclado.
 
+## Componentes nuevos
+
+Para crear o cambiar un componente en código se usa la skill
+`skill-componente-storybook` (`.claude/skills/`). Antes de programar exige un
+contrato de accesibilidad aprobado, basado en la
+[APG](https://www.w3.org/WAI/ARIA/apg/patterns/).
+
+- No apagues reglas de accesibilidad ni aflojes pruebas para que pasen.
+- GitHub ejecuta compilación, lint, pruebas y auditoría en cada pull request.
+
 ## Qué no se toca
 
 - No instales dependencias nuevas sin preguntar.
@@ -125,8 +147,11 @@ Para cada cambio visible (componente, story, estilo o token):
 1. Antes de editar, mira qué componentes hay para reutilizar:
    `npx storybook tools docs list`.
 2. Crea o actualiza las stories del componente.
-3. Comprueba los tipos y el código: `npm run build` y `npm run lint`.
+3. Comprueba los tipos, el código y las pruebas: `npm run build`,
+   `npm run lint` y `npm test`.
 4. Revisa el resultado en Storybook (`npm run storybook`,
    http://localhost:6006), incluida la pestaña «Accessibility».
 
-Todavía no hay pruebas automáticas instaladas.
+`npm test` ejecuta cada story como prueba en Chromium, con la comprobación de
+accesibilidad de axe. La primera vez hay que instalar el navegador:
+`npx playwright install chromium`.

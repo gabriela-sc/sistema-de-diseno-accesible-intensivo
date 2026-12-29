@@ -13,6 +13,8 @@ configuración está en `vercel.json`.
 
 - `npm run storybook`: catálogo de componentes en http://localhost:6006
 - `npm run dev`: página de pruebas
+- `npm test`: pruebas de las historias y de accesibilidad
+- `npm run tokens`: comprueba que no haya colores ni medidas escritos a mano
 - `npm run build`: comprueba tipos y compila la página de pruebas
 - `npm run build-storybook`: genera el catálogo como web estática
 

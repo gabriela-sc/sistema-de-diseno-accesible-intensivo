@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: selector-de-destino
+expected_outcome: |
+  Consulta el patrón Combobox de la APG, incluye todo su teclado en el contrato y espera aprobación.

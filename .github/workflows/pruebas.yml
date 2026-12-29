@@ -1,0 +1,28 @@
+name: Pruebas
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    name: Accesibilidad y pruebas
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run tokens
+      - run: npm run test:reglas
+      - run: npm run build
+      - run: npm run lint
+      - run: npm test
+      - run: node .claude/skills/skill-componente-storybook/scripts/auditar.mjs --todos

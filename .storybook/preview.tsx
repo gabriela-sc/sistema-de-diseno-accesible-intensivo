@@ -6,6 +6,8 @@ import addonDocs from '@storybook/addon-docs';
 export default definePreview({
   addons: [addonA11y(), addonDocs()],
   parameters: {
+    // Un fallo de accesibilidad detectado por axe hace fallar la prueba.
+    a11y: { test: 'error' },
     options: {
       storySort: { order: ['Fundamentos', 'Componentes'] },
     },

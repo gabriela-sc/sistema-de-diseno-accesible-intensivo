@@ -1,0 +1,41 @@
+{
+  "permissions": {
+    "ask": [
+      "Edit(/src/styles/tokens.css)",
+      "Edit(/scripts/regla-tokens.mjs)",
+      "Edit(/scripts/regla-tokens.test.mjs)",
+      "Edit(/.claude/settings.json)",
+      "Edit(/.claude/settings.local.json)",
+      "Edit(/.githooks/**)",
+      "Edit(/.github/workflows/**)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/scripts/regla-tokens.mjs", "--hook"],
+            "timeout": 30,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/scripts/regla-tokens.mjs", "--stop"],
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}

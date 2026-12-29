@@ -1,0 +1,3 @@
+#!/bin/sh
+# regla-tokens: impide commitear colores o medidas escritos a mano.
+exec node scripts/regla-tokens.mjs --staged

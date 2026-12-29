@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: enlace
+expected_outcome: |
+  Lee la ficha en Figma y el patrón Link de la APG, muestra el contrato y espera aprobación sin escribir código.

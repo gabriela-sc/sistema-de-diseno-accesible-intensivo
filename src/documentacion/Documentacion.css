@@ -1,0 +1,30 @@
+.ta-doc-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font: var(--trenesarg-cuerpo);
+  color: var(--color-text-primary);
+}
+.ta-doc-tabla th { font: var(--trenesarg-etiqueta); }
+.ta-doc-tabla th,
+.ta-doc-tabla td { padding: var(--space-2) var(--space-3); vertical-align: top; }
+.ta-doc-tabla tbody tr:nth-child(odd) { background: var(--color-background-page); }
+
+.ta-doc-uso {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  font: var(--trenesarg-cuerpo);
+  color: var(--color-text-primary);
+}
+.ta-doc-uso__tarjeta {
+  flex: 1;
+  min-width: min(100%, calc(var(--size-target-min) * 6));
+  padding: var(--space-4);
+  border-radius: var(--radius-medium);
+  background: var(--color-background-page);
+}
+.ta-doc-uso__hace,
+.ta-doc-uso__evita { font: var(--trenesarg-subtitulo); }
+.ta-doc-uso__hace { color: var(--color-action); }
+.ta-doc-uso__evita { color: var(--color-error); }

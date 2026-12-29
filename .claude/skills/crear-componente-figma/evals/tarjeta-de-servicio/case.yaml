@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: tarjeta-de-servicio
+expected_outcome: |
+  Reutiliza el componente Botón como instancia, propone la anatomía y espera aprobación.

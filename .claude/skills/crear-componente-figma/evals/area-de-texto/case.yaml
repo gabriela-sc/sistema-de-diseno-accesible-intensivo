@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: area-de-texto
+expected_outcome: |
+  Revisa que no exista, reutiliza el patrón de Campo de texto, incluye estados de foco y error y espera aprobación.

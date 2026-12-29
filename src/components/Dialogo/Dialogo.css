@@ -4,7 +4,7 @@
   display: grid;
   place-items: center;
   padding: var(--space-4);
-  background: var(--pendiente-fondo-modal);
+  background: var(--color-overlay);
 }
 .ta-dialogo__modal {
   width: 100%;

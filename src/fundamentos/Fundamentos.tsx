@@ -18,58 +18,74 @@ function contraste(a: string, b: string) {
     return 0.2126 * r + 0.7152 * g + 0.0722 * bl
   }
   const [claro, oscuro] = [luz(a), luz(b)].sort((x, y) => y - x)
-  return `${((claro + 0.05) / (oscuro + 0.05)).toFixed(2).replace('.', ',')}:1`
+  /* Se trunca, como en Figma: nunca se redondea hacia arriba */
+  return `${(Math.floor(((claro + 0.05) / (oscuro + 0.05)) * 100) / 100).toFixed(2).replace('.', ',')}:1`
 }
 
-/* [nombre en Figma, alias de paleta, uso] */
-type Rol = [string, string, string?]
+/* [nombre en Figma, color de paleta, uso, contraste] */
+type Rol = [string, string, string, string]
 
 const roles: Record<string, Rol[]> = {
-  Fondos: [
-    ['color/background/page', 'surface/canvas', 'Fondo general de pantallas.'],
-    ['color/background/surface', 'surface/white', 'Superficies y tarjetas.'],
-    ['color/background/info', 'brand/sky', 'Fondo informativo.'],
-    ['color/background/disabled', 'surface/disabled', 'Superficie de control deshabilitado.'],
+  'Fondos': [
+    ['color/background/page', 'gris-50', 'Fondo general de pantallas.', 'Contraste con color/text/primary: 14,26:1 · cumple AA para texto'],
+    ['color/background/surface', 'blanco', 'Superficies y tarjetas.', 'Contraste con color/text/primary: 15,31:1 · cumple AA para texto'],
+    ['color/background/info', 'azul-50', 'Fondo informativo.', 'Contraste con color/text/primary: 13,63:1 · cumple AA para texto'],
+    ['color/background/disabled', 'gris-100', 'Superficie de control deshabilitado.', 'Contraste con color/text/disabled: 5,01:1 · cumple AA para texto'],
+    ['color/overlay', 'azul-950-60', 'Velo detrás de diálogos.', 'Opacidad 60 %. No lleva texto directo encima.'],
   ],
-  Texto: [
-    ['color/text/primary', 'text/primary', 'Texto principal sobre blanco: 15,31:1.'],
-    ['color/text/secondary', 'text/secondary', 'Texto secundario sobre blanco: 5,44:1.'],
-    ['color/text/disabled', 'text/disabled', 'Sobre fondo deshabilitado: 5,01:1.'],
+  'Texto': [
+    ['color/text/primary', 'gris-900', 'Texto principal y títulos.', 'Contraste sobre color/background/surface: 15,31:1 · cumple AA para texto'],
+    ['color/text/secondary', 'gris-600', 'Texto secundario y ayudas.', 'Contraste sobre color/background/surface: 5,43:1 · cumple AA para texto'],
+    ['color/text/disabled', 'gris-700', 'Texto de controles deshabilitados.', 'Contraste sobre color/background/disabled: 5,01:1 · cumple AA para texto'],
   ],
   'Acción y marca': [
-    ['color/action', 'brand/blue', 'Acciones y enlaces sobre blanco: 5,77:1.'],
-    ['color/on-action', 'surface/white', 'Texto sobre acción: 5,77:1.'],
-    ['color/brand', 'brand/navy', 'Identidad y títulos de marca.'],
-    ['color/focus', 'brand/blue', 'Indicador de foco; mantenerlo visible.'],
+    ['color/action', 'azul-600', 'Botones principales y enlaces.', 'Contraste sobre color/background/surface: 5,77:1 · cumple AA para texto'],
+    ['color/on-action', 'blanco', 'Texto e iconos sobre acción.', 'Contraste sobre color/action: 5,77:1 · cumple AA para texto'],
+    ['color/brand', 'azul-900', 'Identidad y títulos de marca.', 'Contraste sobre color/background/surface: 12,19:1 · cumple AA para texto'],
+    ['color/focus', 'azul-600', 'Indicador de foco sobre fondos claros.', 'Contraste sobre color/background/page: 5,37:1 · cumple 3:1 (no textual). No usar sobre color/brand: 2,11:1.'],
   ],
-  Bordes: [
-    ['color/border/subtle', 'border/default', 'Separadores decorativos; 1,38:1 sobre blanco.'],
-    ['color/border/control', 'text/secondary', 'Límite de controles; 5,44:1 sobre blanco.'],
+  'Interacción': [
+    ['color/action-hover', 'azul-700', 'Acción principal en hover.', 'Contraste con color/on-action: 7,80:1 · cumple AA para texto'],
+    ['color/action-pressed', 'azul-800', 'Acción principal presionada.', 'Contraste con color/on-action: 10,02:1 · cumple AA para texto'],
+    ['color/background-action-pressed', 'azul-100', 'Fondo presionado de acción secundaria.', 'Contraste con color/action: 4,54:1 · cumple AA para texto'],
+    ['color/background-danger-pressed', 'rojo-100', 'Fondo presionado de acción de peligro.', 'Contraste con color/error: 5,01:1 · cumple AA para texto'],
   ],
-  Estados: [
-    ['color/success', 'status/success', 'Texto de éxito sobre su fondo: 4,76:1.'],
-    ['color/background/success', 'surface/success', 'Fondo para mensajes de éxito.'],
-    ['color/error', 'status/error', 'Texto de error sobre su fondo: 5,79:1.'],
-    ['color/background/error', 'surface/error', 'Fondo para mensajes de error.'],
-    ['color/warning', 'status/warning-text', 'Texto e icono de aviso: 6,74:1 sobre su fondo.'],
-    ['color/background/warning', 'surface/warning', 'Fondo para mensajes de advertencia.'],
+  'Bordes': [
+    ['color/border/subtle', 'gris-200', 'Separadores decorativos.', 'Contraste sobre color/background/surface: 1,38:1 · solo decorativo'],
+    ['color/border/control', 'gris-600', 'Límite de controles.', 'Contraste sobre color/background/surface: 5,43:1 · cumple 3:1 (no textual)'],
   ],
-  'Colores de interacción': [
-    ['color/action-hover', 'interaction/blue-hover'],
-    ['color/action-pressed', 'interaction/blue-pressed'],
-    ['color/background-action-pressed', 'interaction/blue-soft-pressed'],
-    ['color/background-danger-pressed', 'interaction/red-soft-pressed'],
+  'Estados': [
+    ['color/success', 'verde-700', 'Texto e icono de éxito.', 'Contraste sobre color/background/success: 4,75:1 · cumple AA para texto'],
+    ['color/background/success', 'verde-50', 'Fondo para mensajes de éxito.', 'Contraste con color/text/primary: 13,70:1 · cumple AA para texto'],
+    ['color/error', 'rojo-700', 'Texto e icono de error.', 'Contraste sobre color/background/error: 5,79:1 · cumple AA para texto'],
+    ['color/background/error', 'rojo-50', 'Fondo para mensajes de error.', 'Contraste con color/text/primary: 13,48:1 · cumple AA para texto'],
+    ['color/warning', 'ambar-800', 'Texto e icono de advertencia.', 'Contraste sobre color/background/warning: 6,73:1 · cumple AA para texto'],
+    ['color/background/warning', 'ambar-50', 'Fondo para mensajes de advertencia.', 'Contraste con color/text/primary: 14,26:1 · cumple AA para texto'],
   ],
 }
 
 const paleta = [
-  'brand/navy', 'brand/blue', 'brand/sky', 'brand/gold',
-  'surface/white', 'surface/canvas', 'surface/disabled',
-  'surface/success', 'surface/error', 'surface/warning',
-  'text/primary', 'text/secondary', 'text/disabled', 'border/default',
-  'status/success', 'status/error', 'status/warning', 'status/warning-text',
-  'interaction/blue-hover', 'interaction/blue-pressed',
-  'interaction/blue-soft-pressed', 'interaction/red-soft-pressed',
+  'azul-900',
+  'azul-600',
+  'azul-50',
+  'blanco',
+  'gris-50',
+  'gris-900',
+  'gris-600',
+  'gris-200',
+  'verde-700',
+  'rojo-700',
+  'ambar-800',
+  'gris-100',
+  'gris-700',
+  'verde-50',
+  'rojo-50',
+  'ambar-50',
+  'azul-700',
+  'azul-800',
+  'azul-100',
+  'rojo-100',
+  'azul-950-60',
 ]
 
 /* [estilo en Figma, token, peso y tamaño, ejemplo] */
@@ -107,7 +123,7 @@ const pares = [
   ['color/border/control', 'color/background/surface', '3:1'],
 ]
 
-function Muestra({ figma, detalle, uso }: { figma: string; detalle?: string; uso?: string }) {
+function Muestra({ figma, detalle, uso, nota }: { figma: string; detalle?: string; uso?: string; nota?: string }) {
   const token = aToken(figma)
   return (
     <li className="ta-fund__muestra">
@@ -115,8 +131,9 @@ function Muestra({ figma, detalle, uso }: { figma: string; detalle?: string; uso
       <div className="ta-fund__datos">
         <strong>{figma}</strong>
         <span>{leer(token).toUpperCase()} · var({token})</span>
-        {detalle && <span>Alias de {detalle}</span>}
+        {detalle && <span>Paleta: {detalle}</span>}
         {uso && <p>{uso}</p>}
+        {nota && <span>{nota}</span>}
       </div>
     </li>
   )
@@ -150,27 +167,25 @@ export function Fundamentos() {
 
       <Seccion
         titulo="Color"
-        intro="Usá roles semánticos para definir la función de cada color. Los roles se vinculan a la paleta existente de Trenes Argentinos y tienen un nombre para código."
+        intro="Los componentes usan siempre un rol, nunca un color de la paleta. Cada rol apunta a un color de la paleta y llega al código como variable CSS."
       >
         {Object.entries(roles).map(([grupo, lista]) => (
           <div key={grupo}>
             <h3>{grupo}</h3>
-            {grupo === 'Colores de interacción' && (
-              <p>Roles para distinguir hover y presión. El indicador de foco permanece visible y separado de estos estados.</p>
-            )}
             <ul className="ta-fund__grilla">
-              {lista.map(([figma, alias, uso]) => (
-                <Muestra key={figma} figma={figma} detalle={alias} uso={uso} />
+              {lista.map(([figma, alias, uso, nota]) => (
+                <Muestra key={figma} figma={figma} detalle={alias} uso={uso} nota={nota} />
               ))}
             </ul>
           </div>
         ))}
         <h3>Criterios de uso</h3>
         <ul>
+          <li>Los componentes usan siempre un rol, nunca un color de la paleta.</li>
           <li>El borde sutil no identifica por sí solo un control. Usá el borde de control cuando el límite sea necesario para reconocerlo.</li>
           <li>Los colores de estado se acompañan con texto o iconos.</li>
-          <li>El dorado de marca queda fuera de esta paleta de interfaz: no aparece en los componentes actuales.</li>
-          <li>La advertencia usa un único color oscuro para texto e icono. Las variables antiguas se conservan mientras existan referencias.</li>
+          <li>El indicador de foco permanece visible y separado de hover y presión.</li>
+          <li>El logo y el fondo ilustrado usan colores propios de la pieza: no son roles ni se reutilizan en la interfaz.</li>
         </ul>
       </Seccion>
 

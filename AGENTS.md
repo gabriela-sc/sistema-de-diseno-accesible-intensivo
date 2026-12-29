@@ -29,7 +29,7 @@ TrenesArg, construida con React, TypeScript y Storybook.
 - Viven en `src/styles/tokens.css`.
 - El nombre en CSS sale del de Figma: la barra pasa a guion y se agregan dos
   guiones delante. `color/action` es `--color-action`; `space/4` es `--space-4`.
-- La paleta es «TrenesArg · Color» (`brand/blue` es `--brand-blue`). Los
+- La paleta es «TrenesArg · Color» (`azul-600` es `--azul-600`). Los
   componentes no la usan: usan los roles de «TrenesArg · Color semántico».
 - Medidas y radios salen de «TrenesArg · Medidas».
 - Tipografía: Inter, un token por estilo de texto de Figma

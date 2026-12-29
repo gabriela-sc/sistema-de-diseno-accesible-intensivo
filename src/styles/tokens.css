@@ -4,53 +4,53 @@
  */
 :root {
   /* TrenesArg · Color (paleta). Los componentes no la usan: usan los roles. */
-  --brand-navy: #17365d;
-  --brand-blue: #1769aa;
-  --brand-sky: #eaf3fa;
-  --brand-gold: #f5b335;
-  --surface-white: #ffffff;
-  --surface-canvas: #f5f7fa;
-  --surface-disabled: #e5e9ef;
-  --surface-success: #eaf5ee;
-  --surface-error: #fdedec;
-  --surface-warning: #fff6e5;
-  --text-primary: #1b2633;
-  --text-secondary: #5f6b78;
-  --text-disabled: #59636f;
-  --border-default: #d4dce5;
-  --status-success: #247a47;
-  --status-error: #b42318;
-  --status-warning: #946200;
-  --status-warning-text: #755000;
-  --interaction-blue-hover: #12558a;
-  --interaction-blue-pressed: #0e456e;
-  --interaction-blue-soft-pressed: #d3e7f6;
-  --interaction-red-soft-pressed: #f8dad8;
+  --azul-900: #17365d;
+  --azul-600: #1769aa;
+  --azul-50: #eaf3fa;
+  --blanco: #ffffff;
+  --gris-50: #f5f7fa;
+  --gris-900: #1b2633;
+  --gris-600: #5f6b78;
+  --gris-200: #d4dce5;
+  --verde-700: #247a47;
+  --rojo-700: #b42318;
+  --ambar-800: #755000;
+  --gris-100: #e5e9ef;
+  --gris-700: #59636f;
+  --verde-50: #eaf5ee;
+  --rojo-50: #fdedec;
+  --ambar-50: #fff6e5;
+  --azul-700: #12558a;
+  --azul-800: #0e456e;
+  --azul-100: #d3e7f6;
+  --rojo-100: #f8dad8;
+  --azul-950-60: #0b1f3399;
 
   /* TrenesArg · Color semántico (roles) */
-  --color-background-page: var(--surface-canvas);
-  --color-background-surface: var(--surface-white);
-  --color-background-info: var(--brand-sky);
-  --color-background-success: var(--surface-success);
-  --color-background-error: var(--surface-error);
-  --color-background-warning: var(--surface-warning);
-  --color-background-disabled: var(--surface-disabled);
-  --color-background-action-pressed: var(--interaction-blue-soft-pressed);
-  --color-background-danger-pressed: var(--interaction-red-soft-pressed);
-  --color-text-primary: var(--text-primary);
-  --color-text-secondary: var(--text-secondary);
-  --color-text-disabled: var(--text-disabled);
-  --color-action: var(--brand-blue);
-  --color-action-hover: var(--interaction-blue-hover);
-  --color-action-pressed: var(--interaction-blue-pressed);
-  --color-on-action: var(--surface-white);
-  --color-brand: var(--brand-navy);
-  --color-focus: var(--brand-blue);
-  --color-border-subtle: var(--border-default);
-  --color-border-control: var(--text-secondary);
-  --color-success: var(--status-success);
-  --color-error: var(--status-error);
-  --color-warning: var(--status-warning-text);
+  --color-background-page: var(--gris-50);
+  --color-background-surface: var(--blanco);
+  --color-background-info: var(--azul-50);
+  --color-background-success: var(--verde-50);
+  --color-background-error: var(--rojo-50);
+  --color-background-warning: var(--ambar-50);
+  --color-background-disabled: var(--gris-100);
+  --color-text-primary: var(--gris-900);
+  --color-text-secondary: var(--gris-600);
+  --color-text-disabled: var(--gris-700);
+  --color-action: var(--azul-600);
+  --color-on-action: var(--blanco);
+  --color-brand: var(--azul-900);
+  --color-focus: var(--azul-600);
+  --color-border-subtle: var(--gris-200);
+  --color-border-control: var(--gris-600);
+  --color-success: var(--verde-700);
+  --color-error: var(--rojo-700);
+  --color-warning: var(--ambar-800);
+  --color-action-hover: var(--azul-700);
+  --color-action-pressed: var(--azul-800);
+  --color-background-action-pressed: var(--azul-100);
+  --color-background-danger-pressed: var(--rojo-100);
+  --color-overlay: var(--azul-950-60);
 
   /* TrenesArg · Medidas */
   --space-1: 4px;
@@ -75,7 +75,6 @@
   --pendiente-radio-punto: 10px;
   --pendiente-toast-alto: 48px;
   --pendiente-dialogo-ancho: 480px;
-  --pendiente-fondo-modal: color-mix(in srgb, var(--color-text-primary) 50%, transparent);
 
   /* Estilos de texto «TrenesArg / …»: peso, tamaño/interlínea y familia */
   --font-family: Inter, system-ui, "Segoe UI", sans-serif;

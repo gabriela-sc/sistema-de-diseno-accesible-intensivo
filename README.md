@@ -2,6 +2,11 @@
 
 Librería de componentes con React, TypeScript y Storybook.
 
+**Storybook publicado:** https://sistema-de-diseno-accesible-intensi-indol.vercel.app
+
+Se publica en Vercel: cada cambio que llega a `main` actualiza la web. La
+configuración está en `vercel.json`.
+
 ## Comandos
 
 - `npm run storybook`: catálogo de componentes en http://localhost:6006

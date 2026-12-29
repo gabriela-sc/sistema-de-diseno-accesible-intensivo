@@ -117,6 +117,9 @@ publica.
 
 ## Storybook
 
+Está publicado en https://sistema-de-diseno-accesible-intensi-indol.vercel.app
+y Vercel lo actualiza con cada cambio que llega a `main` (`vercel.json`).
+
 Para cada cambio visible (componente, story, estilo o token):
 
 1. Antes de editar, mira qué componentes hay para reutilizar:

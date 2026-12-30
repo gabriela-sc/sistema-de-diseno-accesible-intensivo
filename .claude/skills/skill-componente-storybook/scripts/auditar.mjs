@@ -54,6 +54,11 @@ function auditar(nombre) {
 
     const requisitos = tabla(md, 'Requisitos')
     if (!requisitos.some((f) => f[3] === 'prueba')) errores.push('Ningún requisito se comprueba con una prueba')
+    const lector = requisitos.filter((f) => /^L\d+$/.test(f[0]))
+    if (!lector.some((f) => f[3] === 'prueba' || f[3] === 'excepción'))
+      errores.push('Falta la prueba de lector de pantalla (requisito L)')
+    if (lector.some((f) => f[3] === 'prueba') && !historias.includes('conLector('))
+      errores.push('Las historias no usan conLector para los requisitos L')
     for (const [id, requisito, , como, notas = ''] of requisitos) {
       if (!requisito) errores.push(`${id}: requisito vacío`)
       if (como === 'prueba' && !historias.includes(`[${id}]`))

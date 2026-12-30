@@ -14,6 +14,7 @@ duda de API, consultá la documentación de Storybook 11; no la supongas.
   mida.
 - Una o varias de interacción (`Teclado`, `Foco`), con `play` y un `step` por
   requisito.
+- Una `Lector`, con los requisitos `L` (ver `lector-de-pantalla.md`).
 - Los estados que solo aparecen al interactuar necesitan su historia: axe no
   revisa lo que no se ve.
 

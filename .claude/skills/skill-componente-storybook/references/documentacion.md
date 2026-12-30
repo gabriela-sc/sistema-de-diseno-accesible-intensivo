@@ -28,6 +28,6 @@ preguntá. Voseo y frases cortas.
 ## Especificación y accesibilidad
 
 - **Especificación:** `<Controls />` y una tabla de partes con sus tokens.
-- **Accesibilidad:** patrón con enlace y fecha, tabla de teclado, roles y
-  anuncios, excepciones con motivo y lo que se prueba a mano. Sin afirmar que
+- **Accesibilidad:** patrón con enlace y fecha, tabla de teclado, roles,
+  tabla «Momento / Qué se oye» (aclarando que es un lector simulado), excepciones con motivo y lo que se prueba a mano. Sin afirmar que
   cumple algo que no se probó.

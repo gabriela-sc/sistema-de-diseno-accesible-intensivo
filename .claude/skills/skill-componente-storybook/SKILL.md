@@ -3,8 +3,8 @@ name: skill-componente-storybook
 description: >
   Lleva un componente de Figma a código y Storybook en este proyecto,
   garantizando antes su accesibilidad con la APG de WAI-ARIA: contrato
-  aprobado, pruebas de teclado y roles, historias por variante y página de
-  especificación. Usala siempre que pidan crear, programar, implementar o sumar
+  aprobado, pruebas de teclado, roles y lector de pantalla, historias por
+  variante y página de especificación. Usala siempre que pidan crear, programar, implementar o sumar
   un componente en Storybook o en código («crea una componente en Storybook»,
   «pasá este componente de Figma a React»), y también para agregar variantes o
   estados a uno existente. No sirve para crear componentes en Figma (para eso
@@ -44,7 +44,9 @@ fuentes que indica la referencia.
 ### 3. Contrato · control de aprobación
 
 Copiá `assets/contrato.a11y.md` a `src/components/<Nombre>/<Nombre>.a11y.md` y
-completalo. Mostrá en el chat los requisitos, las excepciones y las historias
+completalo, incluidos los requisitos `L` de lector de pantalla (leé
+`references/lector-de-pantalla.md`). Mostrá en el chat los requisitos (con lo que
+se espera oír en cada momento), las excepciones y las historias
 previstas, y **esperá la aprobación**. Con ella, cambiá `Estado:` a
 `aprobado`. No escribas componente, estilos ni historias antes.
 
@@ -58,7 +60,7 @@ contrato como `excepción`, con el motivo y «aprobada».
 
 Leé `references/historias.md` y copiá `assets/Componente.stories.tsx`. Escribí
 una prueba por cada requisito de tipo `prueba`, con su identificador entre
-corchetes (`[T1]`). Ejecutá `npm test`: deben fallar porque el componente aún
+corchetes (`[T1]`), incluida la historia `Lector` con los `[L1]`. Ejecutá `npm test`: deben fallar porque el componente aún
 no existe o no cumple. Una prueba que pasa antes de programar no prueba nada.
 
 ### 6. Código
@@ -95,8 +97,9 @@ pasen. Si creés que la regla está mal, explicalo y preguntá.
 ### 9. Informe
 
 Qué se creó; resultado de cada comprobación; excepciones; lista de lo que hay
-que probar a mano (lector de pantalla NVDA, teclado, zoom al 200 %, móvil), sin
-marcarlo como hecho. Proponé actualizar la tabla «Qué se publica» y «Estado
+que probar a mano (NVDA con las mismas frases del contrato, teclado, zoom al
+200 %, móvil), sin marcarlo como hecho. Aclará que las pruebas `L` usan un
+lector simulado. Proponé actualizar la tabla «Qué se publica» y «Estado
 actual» de `AGENTS.md`. Commit y publicación, solo si lo piden.
 
 ## Cambios en un componente existente

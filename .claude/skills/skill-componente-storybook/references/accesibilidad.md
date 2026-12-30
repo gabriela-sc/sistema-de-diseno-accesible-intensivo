@@ -43,7 +43,9 @@ Un requisito por fila, concreto y observable. Cubrí:
   qué cambia en cada uno.
 - **V, visual:** foco visible, área de 44 × 44 px, contraste, que el estado no
   dependa solo del color, zoom y reflujo, movimiento reducido si hay animación.
-- **M, a mano:** qué anuncia el lector de pantalla en cada momento.
+- **L, lector de pantalla:** qué se oye en cada momento. Ver
+  `lector-de-pantalla.md`. Al menos una fila `prueba` y una `a mano` (NVDA).
+- **M, a mano:** lo demás que solo puede juzgar una persona.
 
 Comprobación: `prueba`, `a mano` o `excepción`. Todo lo que se pueda observar
 en el DOM, con el teclado o midiendo es `prueba`.

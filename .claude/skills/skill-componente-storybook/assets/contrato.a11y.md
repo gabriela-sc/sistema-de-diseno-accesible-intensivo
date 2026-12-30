@@ -15,6 +15,8 @@ Comprobación: `prueba`, `a mano` o `excepción` (con motivo y «aprobada»).
 | T1 | | APG | prueba | |
 | R1 | | APG | prueba | |
 | V1 | | WCAG | prueba | |
+| L1 | Al llegar con Tab se oye «button, <nombre>» | APG | prueba | |
+| L2 | NVDA dice lo mismo que las filas L | APG | a mano | |
 | M1 | | APG | a mano | |
 
 ## Historias
@@ -23,3 +25,4 @@ Comprobación: `prueba`, `a mano` o `excepción` (con motivo y «aprobada»).
 | --- | --- |
 | Predeterminada | |
 | TodasLasVariantes | |
+| Lector | Qué se oye |

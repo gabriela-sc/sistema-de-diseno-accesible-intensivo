@@ -99,8 +99,9 @@ piden, y se suma a esta tabla.
   Figma.
 - Pendiente: el título del Diálogo no tiene estilo de texto en Figma (20 px,
   Semi Bold); usa `--trenesarg-subtitulo`.
-- Comprobar a mano con lector de pantalla que `Tostada` se anuncia cuando
-  aparece.
+- `Tostada` anuncia su mensaje al aparecer: confirmado a mano con NVDA el
+  29 de diciembre de 2026. El resto de las frases de las historias «Lector»
+  todavía no se comparó con NVDA.
 - La fuente Inter se declara pero no se carga: si el equipo no la tiene
   instalada, se ve la del sistema.
 - Figma ubica los componentes en `./ui`; este proyecto usa `src/components/`.
@@ -126,7 +127,8 @@ piden, y se suma a esta tabla.
 Para crear o cambiar un componente en código se usa la skill
 `skill-componente-storybook` (`.claude/skills/`). Antes de programar exige un
 contrato de accesibilidad aprobado, basado en la
-[APG](https://www.w3.org/WAI/ARIA/apg/patterns/).
+[APG](https://www.w3.org/WAI/ARIA/apg/patterns/). Incluye qué dice el lector de
+pantalla, probado con un simulador (`src/pruebas/lector.ts`) y a mano con NVDA.
 
 - No apagues reglas de accesibilidad ni aflojes pruebas para que pasen.
 - GitHub ejecuta compilación, lint, pruebas y auditoría en cada pull request.

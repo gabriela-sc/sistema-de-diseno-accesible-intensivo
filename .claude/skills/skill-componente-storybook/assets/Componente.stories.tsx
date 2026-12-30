@@ -1,6 +1,7 @@
 // Plantilla: reemplazá «Componente» y las propiedades por las reales.
 import preview from '#.storybook/preview'
 import { expect, fn } from 'storybook/test'
+import { conLector } from '../../pruebas/lector'
 import { Componente } from './Componente'
 
 const meta = preview.meta({
@@ -39,6 +40,17 @@ export const Teclado = meta.story({
     await step('[T2] Enter activa la acción', async () => {
       await userEvent.keyboard('{Enter}')
       await expect(args.onPress).toHaveBeenCalledTimes(1)
+    })
+  },
+})
+
+/** Qué dice el lector de pantalla (simulado). */
+export const Lector = meta.story({
+  play: async ({ userEvent, step }) => {
+    await conLector(async ({ oir }) => {
+      await step('[L1] Al llegar se oye el rol y el nombre', async () => {
+        await oir(() => userEvent.tab(), 'button, Texto real del producto')
+      })
     })
   },
 })
